@@ -7,7 +7,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Weekly church services and upcoming events at City of Destiny International in Phalaborwa.">
+        content="Weekly church services and events at City of Destiny International in Phalaborwa.">
     <meta name="author" content="NN. Kgatla">
     <title>CODI &ndash; Services &amp; events</title>
     <link rel="icon" href="images/logo.jpeg">
@@ -119,71 +119,145 @@
             </div>
         </section>
 
-        <!-- Events -->
+        <!-- Upcoming events -->
         <section class="section section-alt" id="upcoming-events">
             <div class="container">
-                <h2 class="mb-2">Upcoming events</h2>
-                <p class="mb-4">Discover what is happening at CODI Church.</p>
+                <h2 class="mb-4">Upcoming events</h2>
 
-                <article class="card-soft event-card mb-5">
-                    <div class="row g-0 align-items-center">
-
-                        <div class="col-md-7">
-                            <div class="event-body">
-                                <span class="date-chip">28 November 2026</span>
-                                <h3>Gala Dinner</h3>
-                                <p class="mb-0">
-                                    An evening of elegance, fellowship, and gratitude
-                                    as we celebrate together.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-md-5">
-                            <img src="images/galaDinner.jpeg" alt="Gala Dinner poster" loading="lazy">
-                        </div>
+                <div class="card-soft empty-state">
+                    <h3 class="h4">No upcoming events right now</h3>
+                    <p>Follow us on Facebook and TikTok to hear about our next event.</p>
+                    <div class="social-links justify-content-center">
+                        <a class="social-link" href="https://www.facebook.com/Cityofdestinyinternational/" target="_blank" rel="noopener"
+                            aria-label="CODI on Facebook (opens in a new tab)"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                        <a class="social-link" href="https://www.tiktok.com/@cityofdestinyinternation" target="_blank" rel="noopener"
+                            aria-label="CODI on TikTok (opens in a new tab)"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
                     </div>
-                </article>
-
-                <h2 class="h3 mb-3">Recent events</h2>
-
-                <article class="card-soft event-card" id="education-event">
-                    <div class="row g-0 align-items-center">
-                        <div class="col-md-7">
-                            <div class="event-body">
-                                <span class="date-chip date-chip-past">11 October 2026</span>
-                                <h3>Education Sunday</h3>
-                                <p class="mb-0">
-                                    Honoring graduates, learners and promoting the value of
-                                    education in our communities.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-md-5">
-                            <img src="images/educationSunday1.jpeg" alt="Education Sunday poster" loading="lazy">
-                        </div>
-                    </div>
-                </article>
+                </div>
             </div>
         </section>
+
+        <!-- Past events -->
+        <section class="section" id="past-events">
+            <div class="container">
+                <h2 class="mb-2">Past events</h2>
+                <p class="mb-4">A look back at recent events at CODI Church.</p>
+
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+
+                    <div class="col">
+                        <article class="card h-100 past-card" id="gala-event">
+                            <div class="poster-frame" data-bs-toggle="modal" data-bs-target="#gala-modal">
+                                <img src="images/galaDinner.jpeg" class="card-img-top event-poster"
+                                    alt="" loading="lazy">
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <span class="date-chip date-chip-past align-self-start">28 November 2026</span>
+                                <h3 class="card-title h4">Gala Dinner</h3>
+                                <p class="card-text">An evening of elegance, fellowship, and gratitude as we celebrate together.</p>
+                                <button type="button" class="btn btn-codi-outline btn-sm mt-auto align-self-start"
+                                    data-bs-toggle="modal" data-bs-target="#gala-modal">View full poster</button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col">
+                        <article class="card h-100 past-card" id="education-event">
+                            <div class="poster-frame" data-bs-toggle="modal" data-bs-target="#education-modal">
+                                <img src="images/educationSunday1.jpeg" class="card-img-top event-poster poster-top"
+                                    alt="" loading="lazy">
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <span class="date-chip date-chip-past align-self-start">11 October 2026</span>
+                                <h3 class="card-title h4">Education Sunday</h3>
+                                <p class="card-text">Honoring graduates, learners and promoting the value of education in our communities.</p>
+                                <button type="button" class="btn btn-codi-outline btn-sm mt-auto align-self-start"
+                                    data-bs-toggle="modal" data-bs-target="#education-modal">View full poster</button>
+                            </div>
+                        </article>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Full-size posters (Bootstrap modals) -->
+        <div class="modal fade" id="gala-modal" tabindex="-1" aria-labelledby="gala-modal-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content poster-modal">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5" id="gala-modal-title">Gala Dinner &ndash; 28 November 2026</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <img src="images/galaDinner.jpeg" class="poster-full" alt="Thanksgiving Gala Dinner poster. 28 November 2026 at 17:30, CODI The White House, next to the R71 Road, Phalaborwa. Hosts: Apostle TN Mabasa and VM Mabasa. Attire: black with a touch of gold. R300 per person.">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="education-modal" tabindex="-1" aria-labelledby="education-modal-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content poster-modal">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5" id="education-modal-title">Education Sunday &ndash; 11 October 2026</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <img src="images/educationSunday1.jpeg" class="poster-full" alt="Education Sunday poster with Apostle Tinyiko Noel Mabasa. 11 October 2026 at 09h30, church premises alongside the R71 Road, Phalaborwa. Building Destinies Precept upon Precept.">
+                    </div>
+                </div>
+            </div>
+        </div>
 
     </main>
 
     <!-- Footer -->
     <footer class="codi-footer">
         <div class="container">
-            <div class="row g-4 align-items-center">
-                <div class="col-md-6">
-                    <div class="d-flex align-items-center mb-2">
-                        <img class="footer-logo me-2" src="images/logo.jpeg" alt="" width="1302" height="1208">
-                        <strong>City of Destiny International</strong>
+
+            <a class="footer-brand" href="index.html">
+                <img class="footer-logo" src="images/logo.jpeg" alt="" width="1302" height="1208">
+                <span>City of Destiny International</span>
+            </a>
+
+            <div class="row g-4 g-lg-5">
+
+                <div class="col-sm-6 col-lg-4">
+                    <h2 class="footer-heading">Visit us</h2>
+                    <address class="mb-2">CODI Church premises, alongside the R71 Road, Phalaborwa</address>
+                    <p class="mb-0">Sunday service: 09:30 &ndash; 12:30</p>
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+                    <h2 class="footer-heading">General inquiry</h2>
+                    <ul class="footer-list">
+                        <li><a href="contact.html">Plan a visit</a></li>
+                        <li><a href="contact.html#prayer-comments">Prayer request</a></li>
+                        <li><a href="give.html">Ways to give</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h2 class="footer-heading">Contact</h2>
+                    <ul class="footer-list">
+                        <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+27717904025">071 790 4025</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:cityofdestinyinternational@gmail.com">cityofdestinyinternational@gmail.com</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <a class="social-link" href="https://www.facebook.com/Cityofdestinyinternational/" target="_blank" rel="noopener"
+                            aria-label="CODI on Facebook (opens in a new tab)"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                        <a class="social-link" href="https://www.tiktok.com/@cityofdestinyinternation" target="_blank" rel="noopener"
+                            aria-label="CODI on TikTok (opens in a new tab)"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
                     </div>
-                    <address class="mb-0">CODI Church premises, alongside the R71 Road, Phalaborwa</address>
                 </div>
-                <div class="col-md-6 text-md-end">
-                    <a class="btn btn-codi-outline" href="#main">Back to top</a>
-                </div>
+
             </div>
-            <p class="footer-note">&copy; 2026 City of Destiny International</p>
+
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2026 City of Destiny International</p>
+                <a class="btn btn-codi-outline btn-sm" href="#main">Back to top</a>
+            </div>
+
         </div>
     </footer>
 

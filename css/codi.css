@@ -527,18 +527,70 @@ a:hover {
     background-color: var(--codi-sky);
 }
 
-.event-card {
+/* Past event cards: Bootstrap cards, equal width (row-cols) and equal height (h-100) */
+.past-card {
     overflow: hidden;
-    padding: 0;
+    border: 1px solid var(--codi-line);
+    border-radius: var(--codi-radius);
+    box-shadow: var(--codi-shadow);
 }
 
-.event-card img {
+/* Every card shows the same 3:2 picture area. The posters are different
+   shapes (Gala Dinner is landscape, Education Sunday is portrait), so the
+   picture is cropped to fit and the full poster opens in a modal. */
+.poster-frame {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--codi-line);
+    cursor: zoom-in;
+}
+
+.past-card .event-poster {
+    display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
 }
 
-.event-body {
-    padding: 1.75rem;
+.poster-frame:hover .event-poster {
+    transform: scale(1.03);
+}
+
+/* Portrait poster: show the top part (logo and title) */
+.past-card .event-poster.poster-top {
+    object-position: center 15%;
+}
+
+/* Full poster in the modal: always fits the screen */
+.poster-modal {
+    border: 0;
+    border-radius: var(--codi-radius);
+    overflow: hidden;
+}
+
+.poster-full {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 75vh;
+    margin: 0 auto;
+    border-radius: 12px;
+}
+
+.past-card .card-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.past-card .card-title {
+    color: var(--codi-ink);
+}
+
+.empty-state {
+    padding: 2.5rem 1.75rem;
+    text-align: center;
 }
 
 .date-chip {
@@ -720,23 +772,113 @@ a:hover {
    ========================================= */
 
 .codi-footer {
-    padding: 3rem 0 1.5rem;
+    padding: 3.5rem 0 1.5rem;
     border-top: 1px solid var(--codi-line);
     background-color: var(--codi-sky);
 }
 
-.footer-logo {
-    width: auto;
-    height: 40px;
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    color: var(--codi-ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-.footer-note {
-    margin: 2rem 0 0 0;
+.footer-brand:hover {
+    color: var(--codi-blue);
+}
+
+.footer-logo {
+    width: auto;
+    height: 64px;
+    margin-right: 0.85rem;
+}
+
+.footer-heading {
+    margin-bottom: 1rem;
+    color: var(--codi-muted);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.codi-footer address {
+    color: var(--codi-ink);
+    font-weight: 600;
+}
+
+.footer-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-list li {
+    margin-bottom: 0.6rem;
+    overflow-wrap: anywhere;
+}
+
+.footer-list a {
+    color: var(--codi-ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer-list a:hover {
+    color: var(--codi-blue);
+    text-decoration: underline;
+}
+
+.footer-list i {
+    width: 1.5rem;
+    color: var(--codi-blue);
+}
+
+/* Round social icon buttons (Font Awesome) */
+.social-links {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--codi-line);
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    box-shadow: var(--codi-shadow);
+    color: var(--codi-ink);
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link:hover,
+.social-link:focus {
+    background-color: var(--codi-blue);
+    border-color: var(--codi-blue);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--codi-line);
     color: var(--codi-muted);
     font-size: 0.9rem;
-    text-align: center;
 }
 
 
