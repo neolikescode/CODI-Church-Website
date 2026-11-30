@@ -64,10 +64,26 @@
 
                     <div class="col-lg-6">
                         <div class="hero-photo">
-                            <img src="images/churchLocation.jpeg" alt="Outside view of CODI Church">
+                            <video id="hero-video" class="hero-media" autoplay muted loop playsinline
+                                preload="metadata" poster="images/churchLocation.jpeg"
+                                aria-label="Video of City of Destiny International church">
+                                <source src="images/CodiVideo.mp4" type="video/mp4">
+                                Your browser does not support video.
+                                <a href="images/CodiVideo.mp4">Open the video</a>.
+                            </video>
+
+                            <div class="video-controls">
+                                <button type="button" class="video-btn" id="hero-play" aria-label="Pause video">
+                                    <i class="fas fa-pause" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="video-btn" id="hero-mute" aria-label="Turn sound on">
+                                    <i class="fas fa-volume-mute" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
                             <div class="hero-chip">
-                                <small>Welcome to</small>
-                                <strong>CODI Church</strong>
+                                <small>Sunday service</small>
+                                <strong>09:30 &ndash; 12:30</strong>
                             </div>
                         </div>
                     </div>
@@ -204,6 +220,7 @@
     </footer>
 
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/hero-video.js"></script>
 </body>
 
 </html>

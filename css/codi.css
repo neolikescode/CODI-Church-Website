@@ -316,13 +316,48 @@ a:hover {
     background-color: var(--codi-parchment);
 }
 
-.hero-photo img {
+/* Hero video (or photo): same rounded frame */
+.hero-photo img,
+.hero-photo video {
     position: relative;
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
     border-radius: var(--codi-radius-lg);
+    background-color: var(--codi-ink);
     box-shadow: var(--codi-shadow-lg);
     object-fit: cover;
+}
+
+/* Play / pause and sound buttons, bottom right of the video */
+.video-controls {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.video-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--codi-shadow);
+    color: var(--codi-ink);
+    font-size: 1rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.video-btn:hover,
+.video-btn:focus {
+    background-color: var(--codi-blue);
+    color: #FFFFFF;
 }
 
 .hero-chip {
