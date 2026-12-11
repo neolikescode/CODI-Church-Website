@@ -62,30 +62,35 @@
                     <!-- Contact form -->
                     <div class="col-lg-7">
                         <div class="card-soft" id="form">
-                            <h2 class="h3 mb-4">Send us a message</h2>
+                            <h2 class="h3 mb-2">Send us a message</h2>
+                            <p class="text-muted small mb-4">Fields marked * are required.</p>
 
                             <form id="contact-form" method="POST" action="https://api.web3forms.com/submit">
                                 <input type="hidden" name="access_key" value="2477ab8f-7605-4cdf-8631-2cd83d68b58d">
+                                <input type="hidden" name="subject" value="New message from the CODI website">
+                                <input type="hidden" name="from_name" value="CODI website">
+                                <!-- Hidden trap for spam robots (real visitors never see it) -->
+                                <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
 
                                 <fieldset class="form-section">
                                     <legend>Personal information</legend>
                                     <div class="row g-3 mb-3">
                                         <div class="col-sm-6">
                                             <label class="form-label" for="name">Name</label>
-                                            <input class="form-control" type="text" id="name" name="name" required>
+                                            <input class="form-control" type="text" id="name" name="name" autocomplete="given-name" required>
                                         </div>
                                         <div class="col-sm-6">
                                             <label class="form-label" for="surname">Surname</label>
                                             <input class="form-control" type="text" id="surname" name="surname"
-                                                required>
+                                                autocomplete="family-name" required>
                                         </div>
                                         <div class="col-sm-6">
                                             <label class="form-label" for="email">Email address</label>
-                                            <input class="form-control" type="email" id="email" name="email" required>
+                                            <input class="form-control" type="email" id="email" name="email" autocomplete="email" required>
                                         </div>
                                         <div class="col-sm-6">
                                             <label class="form-label" for="phone">Phone number</label>
-                                            <input class="form-control" type="tel" id="phone" name="phone" required>
+                                            <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel" required>
                                         </div>
                                         <div class="col-12">
                                             <p class="form-label mb-1">Gender</p>
@@ -270,9 +275,11 @@
                                         <label class="form-label" for="prayer-comments">Prayer requests or comments
                                             (optional)</label>
                                         <textarea class="form-control" id="prayer-comments" name="prayer-comments"
-                                            rows="4"></textarea>
+                                            rows="4" maxlength="500"></textarea>
                                     </div>
                                 </fieldset>
+
+                                <div id="form-status" role="status" aria-live="polite"></div>
 
                                 <div class="form-actions">
                                     <button class="btn btn-codi" type="submit" id="submit-contact">Send message</button>
@@ -418,7 +425,21 @@
         </div>
     </footer>
 
+        <!-- Floating buttons: back to top, call, WhatsApp -->
+    <div class="floating-actions">
+        <a class="floating-action fab-top" id="back-to-top" href="#main" aria-label="Back to top" title="Back to top"><i
+                class="fas fa-arrow-up" aria-hidden="true"></i></a>
+        <a class="floating-action fab-call" href="tel:+27717904025" aria-label="Call the church on 071 790 4025"
+            title="Call us"><i class="fas fa-phone" aria-hidden="true"></i></a>
+        <a class="floating-action fab-whatsapp"
+            href="https://wa.me/27717904025?text=Hello%20CODI%2C%20I%20would%20like%20to%20find%20out%20more."
+            target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp (opens in a new tab)"
+            title="WhatsApp us"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+    </div>
+
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/contact-form.js"></script>
 </body>
 
 </html>

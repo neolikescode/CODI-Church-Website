@@ -85,28 +85,48 @@
                                 contributions using the church's banking details below.
                             </p>
                             <h4 class="mt-4 mb-0">Banking details</h4>
-                            <dl class="bank-details mb-0">
+                            <dl class="bank-details mb-0" id="bank-details">
                                 <div class="bank-row">
                                     <dt>Bank name</dt>
-                                    <dd>First National Bank (FNB)</dd>
+                                    <dd><span class="bank-value">First National Bank (FNB)</span></dd>
                                 </div>
                                 <div class="bank-row">
                                     <dt>Account name</dt>
-                                    <dd>CODI Church</dd>
+                                    <dd><span class="bank-value">CODI Church</span></dd>
                                 </div>
                                 <div class="bank-row">
                                     <dt>Account number</dt>
-                                    <dd>63012256417</dd>
+                                    <dd>
+                                        <span class="bank-value" id="bank-account">63012256417</span>
+                                        <button type="button" class="copy-btn" data-copy-target="#bank-account"
+                                            data-copy-name="Account number" aria-label="Copy account number">
+                                            <i class="far fa-copy" aria-hidden="true"></i><span
+                                                class="copy-label">Copy</span>
+                                        </button>
+                                    </dd>
                                 </div>
                                 <div class="bank-row">
                                     <dt>Branch code</dt>
-                                    <dd>250655</dd>
+                                    <dd>
+                                        <span class="bank-value" id="bank-branch">250655</span>
+                                        <button type="button" class="copy-btn" data-copy-target="#bank-branch"
+                                            data-copy-name="Branch code" aria-label="Copy branch code">
+                                            <i class="far fa-copy" aria-hidden="true"></i><span
+                                                class="copy-label">Copy</span>
+                                        </button>
+                                    </dd>
                                 </div>
-                                <div class="bank-row">
+                                <div class="bank-row" data-no-copy>
                                     <dt>Reference</dt>
-                                    <dd>Your name + offering reason</dd>
+                                    <dd><span class="bank-value">Your name + offering reason</span></dd>
                                 </div>
                             </dl>
+                            <button type="button" class="copy-all" data-copy-rows="#bank-details"
+                                data-copy-name="Banking details">
+                                <i class="far fa-copy" aria-hidden="true"></i><span class="copy-label">Copy all banking
+                                    details</span>
+                            </button>
+                            <div class="visually-hidden" id="copy-status" role="status" aria-live="polite"></div>
                         </section>
                     </div>
 
@@ -257,7 +277,20 @@
         </div>
     </footer>
 
+        <!-- Floating buttons: back to top, call, WhatsApp -->
+    <div class="floating-actions">
+        <a class="floating-action fab-top" id="back-to-top" href="#main" aria-label="Back to top" title="Back to top"><i
+                class="fas fa-arrow-up" aria-hidden="true"></i></a>
+        <a class="floating-action fab-call" href="tel:+27717904025" aria-label="Call the church on 071 790 4025"
+            title="Call us"><i class="fas fa-phone" aria-hidden="true"></i></a>
+        <a class="floating-action fab-whatsapp"
+            href="https://wa.me/27717904025?text=Hello%20CODI%2C%20I%20would%20like%20to%20find%20out%20more."
+            target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp (opens in a new tab)"
+            title="WhatsApp us"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+    </div>
+
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/site.js"></script>
 </body>
 
 </html>

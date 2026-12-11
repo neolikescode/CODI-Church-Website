@@ -766,6 +766,25 @@ a:hover {
     gap: 0.75rem;
 }
 
+/* Form checks and messages (see js/contact-form.js) */
+.is-required::after {
+    content: " *";
+    color: #B42318;
+}
+
+#form-status:empty {
+    display: none;
+}
+
+#form-status .alert {
+    margin-bottom: 1rem;
+    border-radius: 12px;
+}
+
+.form-control:disabled {
+    background-color: var(--codi-sky);
+}
+
 .photo-tile {
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -947,5 +966,147 @@ a:hover {
 
     .bank-row dd {
         text-align: left;
+    }
+}
+
+
+/* =========================================
+   FLOATING BUTTONS (every page)
+   ========================================= */
+
+.floating-actions {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 1030;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+}
+
+.floating-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    color: #FFFFFF;
+    font-size: 1.35rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease,
+        background-color 0.2s ease, color 0.2s ease;
+}
+
+.floating-action:hover,
+.floating-action:focus {
+    color: #FFFFFF;
+    transform: translateY(-2px) scale(1.05);
+}
+
+.fab-call {
+    background-color: var(--codi-blue);
+}
+
+.fab-whatsapp {
+    background-color: #128C7E;
+}
+
+/* Back to top: hidden until the page is scrolled (see js/site.js) */
+.fab-top {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--codi-line);
+    background-color: #FFFFFF;
+    color: var(--codi-ink);
+    font-size: 1.05rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+}
+
+.fab-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.fab-top:hover,
+.fab-top:focus {
+    background-color: var(--codi-blue);
+    border-color: var(--codi-blue);
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   COPY BUTTONS (Give page bank card)
+   ========================================= */
+
+.copy-btn,
+.copy-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 50rem;
+    font-family: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.copy-btn {
+    margin-left: 0.6rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+}
+
+.copy-all {
+    margin-top: 1.25rem;
+    padding: 0.6rem 1.25rem;
+    border: 0;
+    background-color: #FFFFFF;
+    color: var(--codi-blue);
+    font-size: 0.95rem;
+}
+
+.copy-btn:hover,
+.copy-btn:focus {
+    background-color: #FFFFFF;
+    color: var(--codi-blue);
+}
+
+.copy-all:hover,
+.copy-all:focus {
+    background-color: var(--codi-sky-2);
+}
+
+.copy-btn.is-copied,
+.copy-all.is-copied {
+    background-color: #FFFFFF;
+    color: #0B7A43;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .floating-action,
+    .copy-btn,
+    .copy-all {
+        transition: none;
+    }
+}
+
+@media print {
+    .floating-actions {
+        display: none;
     }
 }
