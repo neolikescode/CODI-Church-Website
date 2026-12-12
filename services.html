@@ -78,34 +78,34 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
+                                <tr data-weekly-calendar data-day="SU" data-date="20261213" data-start="09:30" data-end="12:30">
                                     <th scope="row">Sunday service</th>
                                     <td>Sunday</td>
                                     <td class="text-nowrap">09:30 &ndash; 12:30</td>
                                     <td>Worship, the Word, and fellowship as we encounter our destiny and grow together
                                         in Christ.</td>
                                 </tr>
-                                <tr>
+                                <tr data-weekly-calendar data-day="TU" data-date="20261215" data-start="17:30" data-end="18:30">
                                     <th scope="row">Prayer and fasting</th>
                                     <td>Tuesday</td>
                                     <td class="text-nowrap">17:30 &ndash; 18:30</td>
                                     <td>A time of prayer and fasting as we seek God&rsquo;s presence, guidance, and
                                         intervention.</td>
                                 </tr>
-                                <tr>
+                                <tr data-weekly-calendar data-day="WE" data-date="20261216" data-start="17:30" data-end="18:30">
                                     <th scope="row">Mid-week service</th>
                                     <td>Wednesday</td>
                                     <td class="text-nowrap">17:30 &ndash; 18:30</td>
                                     <td>A time of worship, prayer, and teaching to strengthen our faith throughout the
                                         week.</td>
                                 </tr>
-                                <tr>
+                                <tr data-weekly-calendar data-day="TH" data-date="20261217" data-start="17:00" data-end="18:00">
                                     <th scope="row">Daughters of Sarah</th>
                                     <td>Thursday</td>
                                     <td class="text-nowrap">17:00 &ndash; 18:00</td>
                                     <td>Women gathering in prayer for their families, children, and communities.</td>
                                 </tr>
-                                <tr>
+                                <tr data-weekly-calendar data-day="FR" data-date="20261218" data-start="17:30" data-end="18:30">
                                     <th scope="row">Youth &ndash; Light Bearers</th>
                                     <td>Friday</td>
                                     <td class="text-nowrap">17:30 &ndash; 18:30</td>
@@ -115,6 +115,14 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="button" class="btn btn-codi" id="add-services-calendar">
+                        <i class="far fa-calendar-plus me-2" aria-hidden="true"></i>Add weekly services to calendar
+                    </button>
+                    <p class="small text-muted mt-2 mb-0">Downloads a calendar file with all five services recurring weekly.</p>
+                    <div class="visually-hidden" id="calendar-status" role="status" aria-live="polite"></div>
                 </div>
             </div>
         </section>
@@ -275,6 +283,7 @@
 
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="js/site.js"></script>
+    <script src="js/calendar.js"></script>
 </body>
 
 </html>
