@@ -293,12 +293,14 @@
 
     function finishSending() {
         sending = false;
+        form.removeAttribute("aria-busy");
         submitButton.disabled = false;
         submitButton.textContent = "Send message";
     }
 
     function send() {
         sending = true;
+        form.setAttribute("aria-busy", "true");
         submitButton.disabled = true;
         submitButton.textContent = "Sending\u2026";
         showStatus("", "");

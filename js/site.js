@@ -9,6 +9,34 @@
 (function () {
     "use strict";
 
+    /* ---------- responsive navigation ---------- */
+
+    var mainNav = document.getElementById("main-nav");
+    var navLinks = document.querySelectorAll("#main-nav .nav-link");
+
+    if (mainNav && navLinks.length) {
+        var currentPath = new URL(window.location.href).pathname;
+
+        Array.prototype.forEach.call(navLinks, function (link) {
+            var target = new URL(link.href, window.location.href);
+            var isCurrentPage = target.pathname === currentPath;
+
+            link.classList.toggle("active", isCurrentPage);
+            if (isCurrentPage) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+
+            link.addEventListener("click", function () {
+                if (window.matchMedia("(max-width: 991.98px)").matches &&
+                    window.bootstrap && window.bootstrap.Collapse) {
+                    window.bootstrap.Collapse.getOrCreateInstance(mainNav).hide();
+                }
+            });
+        });
+    }
+
     /* ---------- back to top ---------- */
 
     var topButton = document.getElementById("back-to-top");
