@@ -102,6 +102,16 @@
                             <p class="info-label">Sunday service</p>
                             <p class="info-value">09:30 &ndash; 12:30</p>
                             <p class="mb-0">Worship, the Word, and fellowship.</p>
+                            <div class="service-countdown" data-service-countdown data-start="09:30" data-end="12:30" aria-live="off">
+                                <p class="countdown-label mb-2">Next Sunday service starts in</p>
+                                <div class="countdown-units" aria-hidden="true">
+                                    <span><strong data-countdown-days>--</strong><small>days</small></span>
+                                    <span><strong data-countdown-hours>--</strong><small>hours</small></span>
+                                    <span><strong data-countdown-minutes>--</strong><small>minutes</small></span>
+                                    <span><strong data-countdown-seconds>--</strong><small>seconds</small></span>
+                                </div>
+                                <p class="visually-hidden" data-countdown-announcement role="status" aria-live="polite"></p>
+                            </div>
                         </div>
                     </div>
 
@@ -234,6 +244,7 @@
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="js/site.js"></script>
     <script src="js/hero-video.js"></script>
+    <script src="js/service-countdown.js"></script>
 </body>
 
 </html>
